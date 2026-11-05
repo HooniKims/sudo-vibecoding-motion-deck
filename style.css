@@ -463,3 +463,4 @@ body.print .lm-climax{background:var(--teal-d);color:var(--paper)}body.print .lc
 
 .lc-gather{position:absolute;left:50%;top:180px;pointer-events:none}.lc-gather .lm-chip{position:absolute;opacity:0}
 body.print .lc-gather{display:none!important}
+#hud-clock{display:none}
