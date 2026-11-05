@@ -9,3 +9,8 @@ brief/motion_check/
 brief/_backup/
 assets/img/_src/
 *.pdf
+
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
