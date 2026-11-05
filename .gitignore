@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+dist/
+.wrangler/
+# 참고 영상 캡처(저작권) · 대용량 작업 산출물
+brief/ref_yt/
+brief/ref_yt2/
+brief/motion_check/
+brief/_backup/
+assets/img/_src/
+*.pdf

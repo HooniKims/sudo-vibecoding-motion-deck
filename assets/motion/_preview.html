@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모션 미리보기</title>
+<style>
+  /* 덱의 spot 장과 같은 상자: 1920×1080 무대의 오른쪽 70%, 그림은 cover + 오른쪽 정렬 */
+  html,body{margin:0;background:#F6F0E4;font-family:Paperlogy,sans-serif}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#F6F0E4;transform-origin:0 0}
+  figure{position:absolute;top:0;bottom:0;left:30%;width:70%;margin:0;overflow:hidden}
+  figure img{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
+  .motion{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .motion>svg,.motion>canvas{position:absolute;inset:0;width:100%;height:100%}
+  #bar{position:fixed;left:8px;top:8px;z-index:9;background:#fff;padding:6px 10px;border-radius:8px;font-size:14px}
+</style></head>
+<body>
+<div id="bar"><b id="nm"></b> · <button id="rp">다시 재생</button> · ?name=이름&amp;full=1(전체 그림)</div>
+<div id="stage"><figure><img id="im" alt=""><div class="motion" id="host"></div></figure></div>
+<script src="../fx/motion-variants.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), name = q.get('name') || 'era-1843';
+  if (q.has('full')) Object.assign(document.querySelector('figure').style, { left: 0, width: '100%' });
+  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.getElementById('stage').style.transform = `scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  document.getElementById('nm').textContent = name;
+  document.getElementById('im').src = `../img/${name}.webp`;
+  window.MOTION = {};
+  const host = document.getElementById('host');
+  let stop = null;
+  const run = () => { try { stop?.(); } catch (e) {} host.replaceChildren(); stop = window.MOTION[name]?.(host, { reduced: false }) || null; };
+  const sc = document.createElement('script'); sc.src = `${q.get('motion') || name}.js`; sc.onload = run; document.head.appendChild(sc);
+  document.getElementById('rp').onclick = run;
+</script>
+</body></html>
