@@ -464,3 +464,18 @@ body.print .lm-climax{background:var(--teal-d);color:var(--paper)}body.print .lc
 .lc-gather{position:absolute;left:50%;top:180px;pointer-events:none}.lc-gather .lm-chip{position:absolute;opacity:0}
 body.print .lc-gather{display:none!important}
 #hud-clock{display:none}
+
+/* v7 — retain the 1920×1080 stage; fit the safe, dynamic viewport. */
+#viewport{top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:auto;left:env(safe-area-inset-left,0px);height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));touch-action:manipulation;overscroll-behavior:none}
+@supports(height:100dvh){#viewport{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+#rotate-notice{position:fixed;z-index:80;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;padding:4px 6px 4px 14px;background:var(--teal);color:var(--paper);font-size:13px;line-height:1.5;box-shadow:0 5px 18px #093b3a20}
+#rotate-notice[hidden]{display:none}#rotate-dismiss{flex-shrink:0;width:44px;height:44px;border:0;border-radius:8px;background:none;color:var(--paper);font:400 28px Paperlogy;touch-action:manipulation;cursor:pointer}
+.quiz-question{overflow-wrap:normal;text-wrap:pretty}
+@media(max-width:1180px),(pointer:coarse){body{background:var(--cream)}body[data-theme=dark]{background:var(--teal-d)}body[data-type=study]{background:var(--cream)}.bgv.kb{animation:none}#stage::after{display:none}.art-full{animation:artIn 1.2s var(--ease) forwards!important}.motion-v5-accent{display:none}}
+body.print #viewport{height:auto;inset:auto;touch-action:auto}body.print #rotate-notice{display:none}
+
+.study-climax .study-label{width:max-content;max-width:none;white-space:nowrap}
+
+.slide .study-climax .study-label::after{right:8px}
+/* Keep cover glyph ranges on separate lines without changing the type size. */
+.t-cover .mega{line-height:1.2}

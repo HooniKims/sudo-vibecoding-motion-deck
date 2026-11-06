@@ -10,7 +10,7 @@
  };
  window.MOTION_VARIANT=(base,config)=>function(host,opt={}){
    let stopBase=base(host,opt),stopped=false,timer=0;const animations=[];
-   if(opt.reduced)return ()=>{if(stopped)return;stopped=true;stopBase?.();};
+   if(opt.reduced||matchMedia('(pointer:coarse)').matches||innerWidth<=1180)return ()=>{if(stopped)return;stopped=true;stopBase?.();};
    const figure=host.parentElement,layer=document.createElement('div');layer.className='motion-v5-accent';layer.setAttribute('aria-hidden','true');
    Object.assign(layer.style,{position:'absolute',inset:0,pointerEvents:'none',overflow:'hidden'});host.append(layer);
    const anim=(node,k,options)=>{if(!node?.animate)return;const a=node.animate(k,{duration:1000,fill:'both',easing:'cubic-bezier(.2,.8,.2,1)',...options});animations.push(a);return a;};

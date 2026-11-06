@@ -3,4 +3,4 @@
 set -e
 cd "$(dirname "$0")"
 rm -rf dist && mkdir dist
-rsync -a --exclude '_src' --exclude 'PROMPTS.md' --exclude '.DS_Store' index.html deck.js slides.js style.css assets demo dist/
+rsync -a --exclude '_src' --exclude 'PROMPTS.md' --exclude '.DS_Store' index.html deck.js slides.js style.css favicon.svg favicon.ico apple-touch-icon.png site.webmanifest assets demo dist/

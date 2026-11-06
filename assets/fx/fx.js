@@ -1,6 +1,7 @@
 /* v5 — local, cancellable screen effects. No effect advances the deck. */
 (() => {
 'use strict';
+const compact=()=>matchMedia('(pointer:coarse)').matches||innerWidth<=1180;
 const FX=window.FX={}, palette=['#0F5C5A','#F0654A','#E2B43F','#FFFCF5'];
 const names=['scrapbook','labels','counter','timer','receipt','glossy','chat','session','gridwave','letterdrop','wordzoom','mask','marquee','confetti','sparkles','ink','tileflip','parallax','spotlight','scan','fold','underline','blobs','stickers'];
 const defaults={cover:'glossy',map:'gridwave',chapter:'session',statement:'wordzoom',term:'labels',versus:'parallax',list:'receipt',grid:'tileflip',flow:'underline',example:'scrapbook',prompt:'chat',quiz:'timer',demo:'chat',spot:'scrapbook',timeline:'counter',gallery:'gridwave',sort:'receipt',movie:'spotlight',clear:'session',reveal:'fold',finale:'mask',study:'sparkles'};
@@ -31,8 +32,8 @@ const effect={
  wordzoom(c){c.targets('h1 .kw,h2 .kw',[{opacity:0,transform:'scale(1.4) translateY(20px)'},{opacity:1,transform:'none'}],{duration:900});},
  mask(c){c.targets('h1 .line,h2 .line,h1 .fl',[{clipPath:'inset(100% 0 0 0)',transform:'translateY(65px)'},{clipPath:'inset(0 0 0 0)',transform:'none'}],{duration:1100});},
  marquee(c){const n=c.add('fx-marquee','MAKE · THINK · CHECK · MAKE · THINK · CHECK');c.animate(n,[{transform:'translateX(0)'},{transform:'translateX(-45%)'}],{duration:22000,iterations:Infinity,easing:'linear'});},
- confetti(c){for(let i=0;i<64;i++){const p=c.add('fx-confetti');p.style.background=palette[i%4];p.style.left=`${i%2?98:1}%`;p.style.top=`${10+(i*17)%80}%`;c.animate(p,[{opacity:0,transform:'scale(0)'},{opacity:1,offset:.15},{opacity:0,transform:`translate(${(i%2?-1:1)*(15+i%4*12)}px,${150+i%7*30}px) rotate(${i*37}deg)`}],{duration:2200+i%5*180,delay:i*24});}},
- sparkles(c){for(let i=0;i<16;i++){const p=c.add('fx-star','✦');p.style.left=`${i%2?94:2}%`;p.style.top=`${10+(i*19)%80}%`;c.animate(p,[{opacity:.1,transform:'scale(.4) rotate(0deg)'},{opacity:.8,transform:'scale(1) rotate(90deg)'},{opacity:.1,transform:'scale(.4) rotate(180deg)'}],{duration:2600+i%4*400,delay:i*130,iterations:Infinity});}},
+ confetti(c){for(let i=0;i<(compact()?32:64);i++){const p=c.add('fx-confetti');p.style.background=palette[i%4];p.style.left=`${i%2?98:1}%`;p.style.top=`${10+(i*17)%80}%`;c.animate(p,[{opacity:0,transform:'scale(0)'},{opacity:1,offset:.15},{opacity:0,transform:`translate(${(i%2?-1:1)*(15+i%4*12)}px,${150+i%7*30}px) rotate(${i*37}deg)`}],{duration:2200+i%5*180,delay:i*24});}},
+ sparkles(c){for(let i=0;i<(compact()?8:16);i++){const p=c.add('fx-star','✦');p.style.left=`${i%2?94:2}%`;p.style.top=`${10+(i*19)%80}%`;c.animate(p,[{opacity:.1,transform:'scale(.4) rotate(0deg)'},{opacity:.8,transform:'scale(1) rotate(90deg)'},{opacity:.1,transform:'scale(.4) rotate(180deg)'}],{duration:2600+i%4*400,delay:i*130,iterations:Infinity});}},
  ink(c){const n=c.add('fx-ink');c.animate(n,[{transform:'scale(0)',opacity:.6},{transform:'scale(1)',opacity:.12}],{duration:1700});},
  tileflip(c){c.targets(cardSelector+',.art',[{opacity:0,transform:'perspective(1000px) rotateY(80deg)'},{opacity:1,transform:'perspective(1000px) rotateY(0deg)'}],{duration:1000});},
  parallax(c){c.targets('.vs-card,.pcard,.book-wrap,.art',[{transform:'perspective(1500px) rotateY(-4deg) translateY(8px)'},{transform:'perspective(1500px) rotateY(4deg) translateY(-8px)'}],{duration:4000,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});},
@@ -44,13 +45,13 @@ const effect={
  stickers(c){['✦','✓','↗'].forEach((t,i)=>{const n=c.add('fx-sticker',t);n.style.top=`${16+i*31}%`;c.animate(n,[{opacity:0,transform:'scale(2) rotate(-35deg)'},{opacity:1,transform:'scale(.9) rotate(8deg)',offset:.8},{opacity:1,transform:'rotate(-8deg)'}],{delay:i*350,duration:800});});}
 };
 // Particles live only at the outer margins, never over lecture text.
-names.forEach(name=>FX[name]=(el,opt={})=>{if(opt.reduced)return ()=>{};const c=context(el,opt);effect[name](c);return c.stop;});
+names.forEach(name=>FX[name]=(el,opt={})=>{if(opt.reduced)return ()=>{};const c=context(el,{...opt,compact:compact()});if(c.opt.compact && ['glossy','blobs','parallax','spotlight'].includes(name)){c.targets('h1,h2',enter,{duration:650});}else effect[name](c);return c.stop;});
 window.FX_burst=(el,opt={})=>FX.confetti(el,opt);
 // Ending only: two broad cannon bursts, 160 paper pieces; shared stop owns every animation.
 window.FX_climax=(el,opt={})=>{
  if(opt.reduced)return ()=>{};
  const c=context(el,opt);c.layer.classList.add('fx-climax');
- for(let i=0;i<160;i++){
+ for(let i=0;i<(compact()?80:160);i++){
   const p=c.add('fx-confetti climax-paper'),side=i%2,rank=Math.floor(i/2),x=side?1900:20;
   p.style.background=palette[i%3];p.style.left=x+'px';p.style.top=(770+rank%8*27)+'px';
   p.style.width=(18+i%5*5)+'px';p.style.height=(26+i%4*9)+'px';

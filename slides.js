@@ -741,3 +741,13 @@ window.DECK.slides.find(s=>s.t==='term'&&s.word==='코드').fx='wordzoom';
  };
  Object.entries(append).forEach(([kind,n])=>S.find(s=>s.id==='llm-'+kind).n+=n);
 })();
+
+/* v7 — reviewed semantic line breaks, preserving spoken question wording. */
+(() => {
+ const S=window.DECK.slides;
+ S.find(s=>s.id==='q-sources').question='AI가 알려 준 책 제목과 논문은\n모두 실제로 있다.';
+ const graph=S.find(s=>s.t==='quiz'&&!s.single&&s.title?.includes('둘 다 그래프'));
+ if(graph)graph.b='빈칸을 \"자료 없음\"으로\n비운 그래프';
+ S.find(s=>s.img==='era-2025').p='원하는 것을 *말로 설명하면*\nAI가 코드 초안을 만들어요.\n그리고 지금, 여러분 차례예요.';
+ S.find(s=>s.id==='q-memory').question='AI는 나와 나눈 대화를 기억해서,\n그만큼 계속 똑똑해진다';
+})();

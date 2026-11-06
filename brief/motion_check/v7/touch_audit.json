@@ -1,0 +1,110 @@
+{
+  "results": [
+    {
+      "name": "right-third tap advances",
+      "pass": true,
+      "data": 2
+    },
+    {
+      "name": "left-third tap returns",
+      "pass": true,
+      "data": 1
+    },
+    {
+      "name": "middle-third tap stays",
+      "pass": true,
+      "data": 1
+    },
+    {
+      "name": "left swipe advances once",
+      "pass": true,
+      "data": 2
+    },
+    {
+      "name": "right swipe returns once",
+      "pass": true,
+      "data": 1
+    },
+    {
+      "name": "touch reveals step without navigation",
+      "pass": true,
+      "data": {
+        "page": 58,
+        "summary": true
+      }
+    },
+    {
+      "name": "next tap moves after final step",
+      "pass": true,
+      "data": 59
+    },
+    {
+      "name": "quiz button selects and reveals without advancing",
+      "pass": true,
+      "data": {
+        "page": 65,
+        "choice": "a",
+        "answer": true,
+        "why": false
+      }
+    },
+    {
+      "name": "touch quiz explanation step",
+      "pass": true,
+      "data": {
+        "page": 65,
+        "why": true
+      }
+    },
+    {
+      "name": "demo copy button does not advance",
+      "pass": true,
+      "data": 46
+    },
+    {
+      "name": "input tap and typing stay on slide",
+      "pass": true,
+      "data": 46
+    },
+    {
+      "name": "portrait notice is visible",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "notice can be dismissed without advancing",
+      "pass": true,
+      "data": 1
+    },
+    {
+      "name": "orientation resize fits landscape",
+      "pass": true,
+      "data": {
+        "w": 844,
+        "h": 390,
+        "left": 75.33334350585938,
+        "right": 768.6665954589844,
+        "top": 0,
+        "bottom": 390,
+        "notice": false
+      }
+    },
+    {
+      "name": "dynamic address-bar height refits stage",
+      "pass": true,
+      "data": {
+        "viewport": 700,
+        "bottom": 459.6875
+      }
+    },
+    {
+      "name": "mobile halves particle counts",
+      "pass": true,
+      "data": {
+        "confetti": 32,
+        "ending": 80
+      }
+    }
+  ],
+  "errors": []
+}

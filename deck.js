@@ -106,7 +106,7 @@
       </div>`,
     quiz: s => s.single ? `
       ${s.id==='q-memory' ? '<div class="memory-quiz-label">O / X</div>' : `${kicker(s)}<h2 class="title quiz-title">${lines([s.title])}</h2>`}
-      <div class="quiz-question">${esc(s.question)}</div>
+      <div class="quiz-question">${esc(s.question).replace(/\n/g, '<br>')}</div>
       ${s.img ? `<img class="quiz-art" src="${IMG(s.img)}" alt="" onerror="this.style.display='none'">` : '<div class="memory-quiz-art" aria-hidden="true">↺ <span>대화</span> → <b>AI</b><small>배우기 ≠ 다시 읽기</small></div>'}
       ${s.metric ? `<div class="quiz-metric" data-counter>${esc(s.metric)}</div>` : ''}
       <div class="quiz ox single-quiz" data-answer="${s.answer}">
@@ -117,8 +117,8 @@
       <p class="why step">${rich(s.why)}</p><p class="quiz-hint">O / X 선택 또는 → 정답 공개 · 한 번 더 → 해설</p>` : `
       ${s.faint ? art(s, 'art-faint') : ''}${kicker(s)}<h2 class="title">${lines([s.title])}</h2>
       <div class="quiz ${s.ox ? 'ox' : ''}" data-answer="${s.answer}">
-        <div class="q-opt" data-k="a"><span class="q-n">${s.ox ? 'Q1' : '①'}</span><p>${esc(s.a)}</p><span class="q-mark">${s.ox ? (s.answer === 'a' ? 'O' : 'X') : (s.answer === 'a' ? '정답' : '✕')}</span></div>
-        <div class="q-opt" data-k="b"><span class="q-n">${s.ox ? 'Q2' : '②'}</span><p>${esc(s.b)}</p><span class="q-mark">${s.ox ? (s.answer === 'b' ? 'O' : 'X') : (s.answer === 'b' ? '정답' : '✕')}</span></div>
+        <div class="q-opt" data-k="a"><span class="q-n">${s.ox ? 'Q1' : '①'}</span><p>${esc(s.a).replace(/\n/g, '<br>')}</p><span class="q-mark">${s.ox ? (s.answer === 'a' ? 'O' : 'X') : (s.answer === 'a' ? '정답' : '✕')}</span></div>
+        <div class="q-opt" data-k="b"><span class="q-n">${s.ox ? 'Q2' : '②'}</span><p>${esc(s.b).replace(/\n/g, '<br>')}</p><span class="q-mark">${s.ox ? (s.answer === 'b' ? 'O' : 'X') : (s.answer === 'b' ? '정답' : '✕')}</span></div>
       </div>
       <p class="why step">${rich(s.why)}</p>`,
     demo: s => `
@@ -420,12 +420,17 @@
   // 화면 맞춤 (1920×1080 기준)
   const stageEl = $('#stage');
   function fit() {
-    const vw = window.innerWidth, vh = window.innerHeight - (notesOn ? $('#notes').offsetHeight : 0);
+    const viewport = $('#viewport');
+    const vw = viewport.clientWidth, vh = Math.max(1, viewport.clientHeight - (notesOn ? $('#notes').offsetHeight : 0));
     const k = Math.min(vw / 1920, vh / 1080);
     stageEl.style.transform = `translate(-50%, -50%) scale(${k})`;
     stageEl.style.top = `${vh / 2}px`;
+    const notice = $('#rotate-notice');
+    if(notice) notice.hidden = !(window.innerWidth <= 600 && window.innerHeight > window.innerWidth && !rotationDismissed);
+
   }
-  let notesOn = false;
+  let notesOn = false, rotationDismissed = false;
+  $('#rotate-dismiss').addEventListener('click',()=>{rotationDismissed=true;$('#rotate-notice').hidden=true;});
   function toggleNotes() { notesOn = !notesOn; $('#notes').hidden = !notesOn; fit(); }
 
   // 타이머
@@ -446,7 +451,7 @@
   ov.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { go(+b.dataset.i); ov.hidden = true; } });
 
   document.addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable="true"]')) return;
     const k = e.key;
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
@@ -459,11 +464,27 @@
     else if (k === 't' || k === 'T') t0 = t0 ? null : Date.now();
     else if (k === 'p' || k === 'P') toggleMovie();
   });
-  stageEl.addEventListener('click', e => { if (e.target.closest('button,a,video')) return; (e.clientX < window.innerWidth * 0.25 ? prev : next)(); });
-  let tx = null;
-  stageEl.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-  stageEl.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) (dx < 0 ? next : prev)(); tx = null; });
+  const viewport = $('#viewport');
+  const interactive = node => node.closest('button,a,input,textarea,select,video,[contenteditable="true"],[role="button"]');
+  let gesture = null, swipeAt = -Infinity;
+  viewport.addEventListener('click', e => {
+    if(interactive(e.target) || performance.now()-swipeAt < 650) return;
+    const box=viewport.getBoundingClientRect(), x=(e.clientX-box.left)/box.width;
+    if(x<1/3)prev();else if(x>2/3)next();
+  });
+  viewport.addEventListener('touchstart', e => {
+    gesture = e.touches.length===1 && !interactive(e.target) ? {x:e.touches[0].clientX,y:e.touches[0].clientY} : null;
+  }, {passive:true});
+  viewport.addEventListener('touchend', e => {
+    if(!gesture)return;
+    const dx=e.changedTouches[0].clientX-gesture.x,dy=e.changedTouches[0].clientY-gesture.y;
+    gesture=null;
+    if(Math.abs(dx)>Math.max(30,viewport.clientWidth*.08) && Math.abs(dx)>Math.abs(dy)*1.3){swipeAt=performance.now();(dx<0?next:prev)();}
+  }, {passive:true});
+  viewport.addEventListener('touchcancel',()=>{gesture=null;},{passive:true});
   window.addEventListener('resize', fit);
+  window.visualViewport?.addEventListener('resize', fit);
+  window.visualViewport?.addEventListener('scroll', fit);
 
   const qs = new URLSearchParams(location.search);
   if (qs.has('print')) {
