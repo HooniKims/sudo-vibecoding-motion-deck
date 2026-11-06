@@ -14,7 +14,7 @@ v3: 역사·도구·서비스·만들 수 있는 것·교과를 **항목마다 �
 
 46장 단어 퀴즈 시연 뒤에 QR과 클릭 링크를 넣었어요. 학생 주소는 **https://sudoai.alluser.kr**, 기본 수업 코드는 **2026**입니다. QR SVG는 로컬 MIT Nayuki 생성기로 만들었고 외부 QR 서버를 사용하지 않아요. 주소를 클릭하거나 키보드로 링크에 포커스를 두고 Enter를 누르면 새 탭으로 열리며 덱은 넘어가지 않아요.
 
-`slides.js` 마지막의 `t:"practice", id:"tablet-live"` 객체에서 `classCode`, `showClassCode`를 바꿀 수 있어요. 코드 변경 시 `09_태블릿실습/.env`의 CLASS_CODE와 맞춰 주세요. URL을 바꾸면 QR SVG도 다시 생성해야 해요. 앱은 별도 NAS 서비스이고 이 덱 배포가 NAS 앱을 배포하지는 않아요.
+`slides.js` 마지막의 `t:"practice", id:"tablet-live"` 객체에서 `classCode`, `showClassCode`를 바꿀 수 있어요. 코드 변경 시 `09_태블릿실습/.env`의 CLASS_CODE와 맞춰 주세요. URL을 바꾸면 QR SVG도 다시 생성해야 해요. 앱은 별도 NAS 서비스이고 이 덱 배포가 NAS 앱을 배포하지는 않아요. 앱 코드는 비공개 레포 https://github.com/HooniKims/sudo-vibecoding-live 에 있고, NAS의 `/docker/sudo-live`(Container Manager 프로젝트 `sudo-live`)에서 돌아가요.
 
 46장 시연을 8→7분으로 줄이고 새 47장을 1분으로 배정해 2차시 45분과 전체 145분을 유지했습니다. 이후 장 번호는 하나씩 밀려 AI 원리는 57–69장, 시연 2는 77장, 엔딩은 92장입니다. N 키 대본, 별도 발표용 대본과 PDF를 갱신했습니다. 기존 번호 기반의 시간 조정이 끝난 뒤 실습 장을 삽입하도록 했습니다.
 
