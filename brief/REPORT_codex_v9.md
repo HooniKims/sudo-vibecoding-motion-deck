@@ -94,7 +94,7 @@ Tavily 요청은 [공식 Search API 문서](https://docs.tavily.com/documentatio
 
 ## 최종 커밋·배포
 
-- 앱 main `8421dcb2a1bb4aa80eb116fd88cba1fb36e19324` push 완료.
+- 앱 구현 `8421dcb2a1bb4aa80eb116fd88cba1fb36e19324`, README 정합성 수정 포함 최종 main `6d8d08c` push 완료.
 - 덱 구현 main `c6f9531` push 후 `./build_dist.sh && npx -y wrangler@latest deploy` 완료.
 - 운영 주소: https://sudogh.alluser.kr
 - Wrangler Version: `a7661b11-a780-4779-9fa2-6142ba8fd555`.
