@@ -22,7 +22,7 @@
 | 클라이맥스 장 번호 | FIX | 브리프의 68장은 현재 덱과 달라 실제 클라이맥스 69장으로 검사. 엔딩92장 자동 완료 확인 |
 | 차시·오프라인 | PASS | 50/45/50분, 92장 일치. 네트워크 차단에서 덱47 QR과 46·77 백업 확인 |
 | 시간·출력·동시 처리 | PASS | 기본240초/7000토큰/200줄/기능1–3개/16슬롯/초기ETA90초. length·미완결은 더 짧게 1회 재생성 |
-| 배포 | 진행 기록 아래 | 덱 main push 후 Wrangler 배포. NAS는 이 작업에서 재배포하지 않음 |
+| 배포 | PASS | 덱 main push 후 Wrangler 배포. NAS는 이 작업에서 재배포하지 않음 |
 
 실제 모델 결과 6개 모두의 품질이 완벽했던 것은 아닙니다. raw HTML과 발견 문제를 보존했습니다. 최종 규칙은 알려진 위험을 걸러내지만 임의 생성 앱의 의미·접근성·모든 동작까지 증명하지 않습니다. 수업에서 직접 눌러 보는 단계가 필요합니다. 3D·이모지 제외가 강화된 뒤의 실제 검색 카드 결과는 최종 검증과 클릭 검사를 통과했습니다.
 
@@ -94,4 +94,9 @@ Tavily 요청은 [공식 Search API 문서](https://docs.tavily.com/documentatio
 
 ## 최종 커밋·배포
 
-앱 main `8421dcb2a1bb4aa80eb116fd88cba1fb36e19324` 커밋·push 완료. 덱은 이 보고서와 구현을 main 커밋·push한 뒤 배포하고, 배포 결과를 후속 기록 커밋에 남깁니다.
+- 앱 main `8421dcb2a1bb4aa80eb116fd88cba1fb36e19324` push 완료.
+- 덱 구현 main `c6f9531` push 후 `./build_dist.sh && npx -y wrangler@latest deploy` 완료.
+- 운영 주소: https://sudogh.alluser.kr
+- Wrangler Version: `a7661b11-a780-4779-9fa2-6142ba8fd555`.
+- 배포 후 원격 slides.js와 로컬 바이트 일치, 92장·47장 자유 주제 notes·예외0 확인. postdeploy47.png를 직접 열어 확인.
+- 이 최종 보고서와 배포 캡처를 후속 문서 커밋으로 push합니다. 앱 NAS 배포는 Claude에게 남깁니다.
