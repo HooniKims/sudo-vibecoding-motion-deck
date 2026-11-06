@@ -1,0 +1,71 @@
+{
+  "domain": "https://sudogh.alluser.kr",
+  "versionID": "03d965f8-7f2d-4d5f-b9d9-ca1b58623efd",
+  "sourceCommit": "5a065de",
+  "checks": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "contentType": "text/html",
+      "effectiveURL": "https://sudogh.alluser.kr/",
+      "matchesDist": true,
+      "curlExit": 0
+    },
+    {
+      "file": "favicon.svg",
+      "status": 200,
+      "contentType": "image/svg+xml",
+      "effectiveURL": "https://sudogh.alluser.kr/favicon.svg",
+      "matchesDist": true,
+      "curlExit": 0
+    },
+    {
+      "file": "favicon.ico",
+      "status": 200,
+      "contentType": "image/vnd.microsoft.icon",
+      "effectiveURL": "https://sudogh.alluser.kr/favicon.ico",
+      "matchesDist": true,
+      "curlExit": 0
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "status": 200,
+      "contentType": "image/png",
+      "effectiveURL": "https://sudogh.alluser.kr/apple-touch-icon.png",
+      "matchesDist": true,
+      "curlExit": 0
+    },
+    {
+      "file": "site.webmanifest",
+      "status": 200,
+      "contentType": "application/manifest+json",
+      "effectiveURL": "https://sudogh.alluser.kr/site.webmanifest",
+      "matchesDist": true,
+      "curlExit": 0
+    },
+    {
+      "file": "deck.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "effectiveURL": "https://sudogh.alluser.kr/deck.js",
+      "matchesDist": true,
+      "curlExit": 0
+    },
+    {
+      "file": "slides.js",
+      "status": 200,
+      "contentType": "text/javascript",
+      "effectiveURL": "https://sudogh.alluser.kr/slides.js",
+      "matchesDist": true,
+      "curlExit": 0
+    },
+    {
+      "file": "style.css",
+      "status": 200,
+      "contentType": "text/css",
+      "effectiveURL": "https://sudogh.alluser.kr/style.css",
+      "matchesDist": true,
+      "curlExit": 0
+    }
+  ]
+}
