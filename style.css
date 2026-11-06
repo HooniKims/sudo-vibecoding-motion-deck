@@ -479,3 +479,11 @@ body.print #viewport{height:auto;inset:auto;touch-action:auto}body.print #rotate
 .slide .study-climax .study-label::after{right:8px}
 /* Keep cover glyph ranges on separate lines without changing the type size. */
 .t-cover .mega{line-height:1.2}
+
+/* 태블릿 실습 초대장 · QR quiet zone은 SVG 안에 포함 */
+.t-practice{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:75px}
+.practice-copy{width:900px;flex-shrink:0}.practice-copy .huge{font-size:100px;line-height:1.2}.practice-desc{font-size:43px;line-height:1.6;margin-top:35px;color:var(--muted)}.practice-desc b{color:var(--teal)}
+.practice-link{display:inline-block;font-size:49px;font-weight:900;line-height:1.4;margin-top:35px;background:#F7D6E1;color:var(--teal);padding:16px 25px;border:3px solid var(--teal);border-radius:12px;text-decoration-thickness:3px;text-underline-offset:7px;box-shadow:7px 7px 0 #E3DBF1}.practice-link:focus-visible{outline:7px solid var(--mustard);outline-offset:8px}.practice-code{font-size:32px;margin-top:28px;color:var(--teal)}.practice-code b{font-size:52px;letter-spacing:.12em;background:#F7E6AC;padding:4px 18px;margin-left:20px}.practice-small{font-size:28px;color:var(--muted);margin-top:30px}
+.practice-qr{position:relative;background:var(--paper);border:12px solid #F7D6E1;padding:22px;border-radius:28px;box-shadow:12px 14px 0 #E3DBF1;transform:rotate(2deg);width:610px;flex-shrink:0}.practice-qr:before{content:'';position:absolute;left:35%;top:-24px;width:150px;height:44px;background:#E2B43F99;transform:rotate(-8deg)}.practice-qr img{display:block;width:100%;height:auto}.practice-qr figcaption{font-size:26px;font-weight:700;text-align:center;margin-top:10px;color:var(--teal)}
+
+.map-card p{white-space:pre-line}.lm-big-arrow{left:250px;top:70px;font-size:150px}

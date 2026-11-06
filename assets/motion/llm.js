@@ -25,7 +25,7 @@
  takeaway:`<h3>적어 줬다고 끝은 아니에요</h3><p style="font-size:66px">규칙도 AI가 <strong>참고하는 글</strong>이에요.<br>항상 지켜지는 설정은 아니에요.</p><p>따로 적어 두었어도 <strong>결과를 확인해요.</strong></p>`
  };
  scenes.recap=()=>`<p class="lm-recap-request">“세 줄로만 답해 줘”</p><div class="lm-pipeline">${[
- ['조각으로','규칙을 토큰으로 나눠요.'],['다시 입력','대화 전체와 함께 넣어요.'],['놓칠 수도','끝에서 멀어지면 규칙을 놓쳐요.'],['하나씩 예측','고정된 가중치로 다음 조각을 골라요.'],['화면에 출력','조각들이 모여 답이 흘러나와요.']
+ ['조각으로','규칙을<br>토큰으로 나눠요.'],['다시 입력','대화 전체와<br>함께 넣어요.'],['놓칠 수도','끝에서 멀어지면 규칙을 놓쳐요.'],['하나씩 예측','고정된 가중치로 다음 조각을 골라요.'],['화면에 출력','조각들이 모여<br>답이 흘러나와요.']
  ].map(([h,p],i)=>`<div class="lm-pipe step"><b>0${i+1}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
  function climaxMarkup(){return `<div class="lm-climax" data-phase="5"><div class="lc-panel" data-lc="0"><div class="lc-chips">${['다음','말','고르기','40%','30%','20%','10%'].map(x=>chip(x)).join('')}</div><p>AI가 하는 일은, 결국</p></div><div class="lc-panel" data-lc="1"><div class="lc-gather">${['다음','말','40%','예측'].map((v,i)=>`<span class="lm-chip" style="--g:${i}">${v}</span>`).join('')}</div><h2 class="lc-predict">예측</h2><p>가장 그럴듯한 다음 말을 고르는 일</p></div><div class="lc-panel" data-lc="2"><h2 class="lc-equation">그럴듯함 <svg viewBox="0 0 180 200" aria-label="같지 않다"><path pathLength="1" d="M20 65H160M20 135H160M130 20L50 180"/></svg> 정답</h2></div><div class="lc-panel" data-lc="3"><p class="lc-question">질문을 정하는 것도,</p><p class="lc-judge">정답인지 판단하는 것도,</p></div><div class="lc-panel lc-current" data-lc="4"><p class="lc-lead">AI는 예측, 생각은 여러분</p><h2 class="lc-thinking">${[...'여러분의 생각'].map((x,i)=>`<span style="--slam:${i}">${x===' '?'&nbsp;':x}</span>`).join('')}</h2><p class="lc-final-line">AI는 다음 말을 예측하고,<br>여러분은 다음 질문을 만들어요.</p></div></div>`;}
  function startClimax(el,end=false){

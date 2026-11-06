@@ -42,7 +42,7 @@ for j,m in enumerate(starts):
  if m[2]:
   title=m[1][3:];content=('<p class="eyebrow">김형훈 · 수도여자고등학교</p><h1>'+inline(title)+'</h1>'+blocks(body)+(blocks(preamble) if m[2]=='1' else '<p class="guide">소리 내어 읽는 문장과 조작·대기 메모를 구분해 사용하세요. 웃음이 없으면 대체 문장으로 짧게 이어 갑니다.</p>'));cl='session'
  else:
-  no=int(m[3]);content=f'<div class="slide-header"><b>{no:02d}</b><h2>{inline(m[4])}</h2></div>'+blocks(body);cl='slide demo' if no in [46,76] else 'slide'
+  no=int(m[3]);content=f'<div class="slide-header"><b>{no:02d}</b><h2>{inline(m[4])}</h2></div>'+blocks(body);cl='slide demo' if no in [46,77] else 'slide'
  pages.append(f'<section class="print-page {cl}">{content}</section>')
 font=(ROOT/'assets/fonts').as_uri()
 css=f'''@font-face{{font-family:Paperlogy;src:url("{font}/Paperlogy-4Regular.woff2");font-weight:400}}@font-face{{font-family:Paperlogy;src:url("{font}/Paperlogy-7Bold.woff2");font-weight:700}}@font-face{{font-family:Paperlogy;src:url("{font}/Paperlogy-9Black.woff2");font-weight:900}}'''+'''
